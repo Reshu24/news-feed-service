@@ -1,0 +1,47 @@
+### 1. create alice
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{"username": "alice", "displayName": "Alice"}
+
+### 2. create bob
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{"username": "bob", "displayName": "Bob"}
+
+### 3. bob follows alice
+PUT http://localhost:8080/users/3/following/1
+
+### 4. alice's profile (followerCount should be 1)
+GET http://localhost:8080/users/1
+
+### 5. bob unfollows alice
+DELETE http://localhost:8080/users/2/following/1
+
+### 6. alice again (followerCount should be 0)
+GET http://localhost:8080/users/1
+
+### 7. alice posts
+POST http://localhost:8080/posts
+Content-Type: application/json
+
+{"authorId": 1, "content": "Hello world"}
+
+### 8. create carol
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{"username": "carol", "displayName": "Carol"}
+
+### 9. bob follows alice
+PUT http://localhost:8080/users/2/following/1
+
+### 10. carol follows alice
+PUT http://localhost:8080/users/3/following/1
+
+### 11. alice posts
+POST http://localhost:8080/posts
+Content-Type: application/json
+
+{"authorId": 1, "content": "Fan-out test"}
